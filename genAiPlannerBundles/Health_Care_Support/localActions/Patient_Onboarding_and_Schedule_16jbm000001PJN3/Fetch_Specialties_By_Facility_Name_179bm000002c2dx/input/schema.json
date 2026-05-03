@@ -1,0 +1,14 @@
+{
+  "required" : [ "healthcareFacilityName" ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "healthcareFacilityName" : {
+      "title" : "healthcareFacilityName",
+      "description" : "Healthcare Facility Name (Hospital)",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

@@ -1,0 +1,146 @@
+<template>
+    <section class={widgetClass} aria-label="Agentforce care assistant">
+        <div class="widget-accent" aria-hidden="true"></div>
+
+        <div class="widget-topbar">
+            <div class="eyebrow">
+                <span class="eyebrow-dot"></span>
+                Salesforce Agentforce
+            </div>
+            <div class={statusClass}>
+                <span class="status-indicator"></span>
+                {statusLabel}
+            </div>
+        </div>
+
+        <div class="widget-hero">
+            <div class="hero-copy">
+                <h3>Care Concierge</h3>
+                <p>
+                    Chat directly with your support agent inside this portal card. No
+                    popup, no embedded white iframe, just the conversation.
+                </p>
+            </div>
+
+            <button
+                class="hero-button"
+                type="button"
+                onclick={handleStartFresh}
+                disabled={isSending}
+                title="Start a fresh conversation"
+            >
+                {heroButtonLabel}
+            </button>
+        </div>
+
+        <template if:true={showDisabledNotice}>
+            <div class="message-banner message-info">
+                Agentforce chat is currently disabled for this page.
+            </div>
+        </template>
+
+        <template if:true={showConfigurationNotice}>
+            <div class="message-banner message-warning">
+                {agentAvailabilityMessage}
+            </div>
+        </template>
+
+        <template if:true={showErrorBanner}>
+            <div class="message-banner message-error" role="alert">
+                {errorMessage}
+            </div>
+        </template>
+
+        <div class="conversation-card">
+            <div class="conversation-header">
+                <div>
+                    <div class="conversation-title">Secure assistant thread</div>
+                    <div class="conversation-subtitle">
+                        Chat directly here while Agentforce keeps the session context in
+                        the background.
+                    </div>
+                </div>
+
+                <template if:true={showResetButton}>
+                    <button
+                        class="conversation-reset"
+                        type="button"
+                        onclick={handleResetChat}
+                        disabled={isSending}
+                    >
+                        Reset chat
+                    </button>
+                </template>
+            </div>
+
+            <div class="message-list" data-message-list>
+                <template for:each={messages} for:item="message">
+                    <div key={message.id} class={message.rowClass}>
+                        <div class={message.bubbleClass}>
+                            <div class="message-text">{message.text}</div>
+                            <div class="message-meta">{message.metaLabel}</div>
+                        </div>
+                    </div>
+                </template>
+
+                <template if:true={showTypingIndicator}>
+                    <div class="message-row message-row-assistant">
+                        <div class="message-bubble message-bubble-assistant typing-bubble">
+                            <span class="typing-dot"></span>
+                            <span class="typing-dot"></span>
+                            <span class="typing-dot"></span>
+                        </div>
+                    </div>
+                </template>
+            </div>
+
+            <template if:true={showStarterPrompts}>
+                <div class="thread-starters">
+                    <div class="thread-starters-label">Quick starters</div>
+                    <div class="prompt-grid prompt-grid-thread" role="list" aria-label="Agentforce quick prompts">
+                        <template for:each={prompts} for:item="prompt">
+                            <button
+                                key={prompt.id}
+                                class="prompt-chip"
+                                type="button"
+                                role="listitem"
+                                data-prompt={prompt.label}
+                                onclick={handlePrompt}
+                                disabled={isComposerDisabled}
+                            >
+                                {prompt.label}
+                            </button>
+                        </template>
+                    </div>
+                </div>
+            </template>
+
+            <div class="thread-composer">
+                <label class="sr-only" for="agentforceThreadInput">
+                    Message Care Concierge
+                </label>
+                <div class="composer-row thread-composer-row">
+                    <input
+                        id="agentforceThreadInput"
+                        class="composer-input thread-composer-input"
+                        type="text"
+                        placeholder={composerPlaceholder}
+                        value={inputValue}
+                        oninput={handleInput}
+                        onkeydown={handleKey}
+                        aria-label="Message Care Concierge"
+                        disabled={isComposerDisabled}
+                    />
+                    <button
+                        class="composer-submit thread-composer-submit"
+                        type="button"
+                        onclick={handleSend}
+                        disabled={isComposerDisabled}
+                    >
+                        {composerButtonLabel}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+</template>

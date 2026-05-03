@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>61.0</apiVersion>
+    <isExposed>true</isExposed>
+    <targets>
+        <target>lightning__HomePage</target>
+        <target>lightning__AppPage</target>
+        <target>lightning__RecordPage</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__HomePage,lightning__AppPage,lightning__RecordPage">
+            <property
+                name="agentforceEnabled"
+                type="Boolean"
+                label="Agentforce Agent Enabled"
+                default="true"
+                description="Turn the custom Agentforce chat experience on or off."
+            />
+            <property
+                name="agentApiName"
+                type="String"
+                label="Agent API Name"
+                description="API name of the Agentforce agent to invoke from Apex."
+            />
+            <property
+                name="agentActionVersion"
+                type="String"
+                label="Agent Action Version"
+                description="Version of the generateAiAgentResponse invocable action to call. Defaults to 1.0.0."
+            />
+            <property
+                name="embeddedServiceUrl"
+                type="String"
+                label="Embedded Service URL"
+                description="Legacy embedded messaging setting. Not used by the custom Apex-backed chat widget."
+            />
+            <property
+                name="embeddedServiceName"
+                type="String"
+                label="Deployment Developer Name"
+                description="Legacy embedded messaging setting. Not used by the custom Apex-backed chat widget."
+            />
+            <property
+                name="embeddedServiceSiteUrl"
+                type="String"
+                label="Embedded Service Site URL"
+                description="Legacy embedded messaging setting. Not used by the custom Apex-backed chat widget."
+            />
+            <property
+                name="embeddedServiceId"
+                type="String"
+                label="Deployment Id"
+                description="Legacy embedded messaging setting. Not used by the custom Apex-backed chat widget."
+            />
+            <property
+                name="orgId"
+                type="String"
+                label="Org Id"
+                description="Legacy embedded messaging setting. Not used by the custom Apex-backed chat widget."
+            />
+            <property
+                name="accountFieldName"
+                type="String"
+                label="Hidden Pre-Chat Account Field"
+                description="Legacy embedded messaging setting. Not used by the custom Apex-backed chat widget."
+            />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>61.0</apiVersion>
+    <isExposed>true</isExposed>
+    <targets>
+        <target>lightningCommunity__Page</target>
+        <target>lightningCommunity__Default</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightningCommunity__Default">
+            <property
+                name="patientRecordId"
+                type="String"
+                label="Patient Record Id"
+                description="Optional. Leave blank to use the logged-in patient. For preview only, you can supply a Patient Account Id or Contact Id."
+            />
+            <property
+                name="agentforceEnabled"
+                type="Boolean"
+                label="Enable Agentforce Chat"
+                default="true"
+                description="Turn the custom Agentforce chat experience on or off for this page."
+            />
+            <property
+                name="agentforceAgentApiName"
+                type="String"
+                label="Agentforce Agent API Name"
+                description="API name of the Agentforce agent to invoke from Apex. Leave blank to use Health_Care_Support."
+            />
+            <property
+                name="agentforceAgentActionVersion"
+                type="String"
+                label="Agentforce Action Version"
+                description="Version of the generateAiAgentResponse invocable action. Leave blank to use 1.0.0."
+            />
+            <property
+                name="agentforceSiteUrl"
+                type="String"
+                label="Agentforce Site URL"
+                description="Legacy embedded messaging setting. Not used by the custom Apex-backed chat widget."
+            />
+            <property
+                name="agentforceScrt2Url"
+                type="String"
+                label="Agentforce SCRT2 URL"
+                description="Legacy embedded messaging setting. Not used by the custom Apex-backed chat widget."
+            />
+            <property
+                name="agentforceDeploymentName"
+                type="String"
+                label="Agentforce Deployment Name"
+                description="Legacy embedded messaging setting. Not used by the custom Apex-backed chat widget."
+            />
+            <property
+                name="agentforceOrgId"
+                type="String"
+                label="Agentforce Org Id"
+                description="Legacy embedded messaging setting. Not used by the custom Apex-backed chat widget."
+            />
+            <property
+                name="agentforceAccountFieldName"
+                type="String"
+                label="Agentforce Account Field"
+                description="Legacy embedded messaging setting. Not used by the custom Apex-backed chat widget."
+            />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

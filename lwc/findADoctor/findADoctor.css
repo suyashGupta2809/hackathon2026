@@ -1,0 +1,397 @@
+/* =============================================
+   FIND A DOCTOR – LWC Component Styles
+   ============================================= */
+
+:host {
+    --color-primary:       #1565c0;
+    --color-primary-light: #1976d2;
+    --color-primary-dark:  #0d47a1;
+    --color-accent:        #00bcd4;
+    --color-success:       #2e7d32;
+    --color-success-light: #e8f5e9;
+    --color-gray-100:      #f5f7fa;
+    --color-gray-200:      #eef0f4;
+    --color-gray-500:      #6b7280;
+    --color-gray-700:      #374151;
+    --color-gray-900:      #111827;
+    --color-white:         #ffffff;
+    --shadow-sm:  0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.06);
+    --shadow-md:  0 4px 12px rgba(0,0,0,.1);
+    --shadow-lg:  0 12px 32px rgba(0,0,0,.14);
+    --radius-md:  14px;
+    --radius-lg:  20px;
+    --transition: 0.22s cubic-bezier(.4,0,.2,1);
+    display: block;
+    /* Fix host to a set height — component never grows on the record page */
+    height: 600px;
+    overflow: hidden;
+}
+
+/* ── Outer Card ─────────────────────────────── */
+.find-doctor-section {
+    font-family: 'Segoe UI', 'SF Pro Display', sans-serif;
+    background: var(--color-white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+    /* Fill the host height, flex so header/search/results stack correctly */
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ── Header ─────────────────────────────────── */
+.section-header {
+    background: linear-gradient(135deg, #0d47a1 0%, #1976d2 60%, #00bcd4 100%);
+    padding: 28px 28px 24px;
+}
+
+.section-title-group {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.section-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: rgba(255,255,255,.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(8px);
+    flex-shrink: 0;
+}
+
+.section-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--color-white);
+    margin: 0 0 2px;
+    letter-spacing: -0.01em;
+}
+
+.section-subtitle {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,.75);
+    margin: 0;
+}
+
+/* ── Search Container ───────────────────────── */
+.search-container {
+    padding: 22px 28px 16px;
+    border-bottom: 1px solid var(--color-gray-200);
+}
+
+.search-input-wrapper {
+    display: flex;
+    align-items: center;
+    background: var(--color-gray-100);
+    border: 2px solid var(--color-gray-200);
+    border-radius: 12px;
+    padding: 0 14px;
+    gap: 10px;
+    transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+}
+
+.search-input-wrapper:focus-within {
+    border-color: var(--color-primary-light);
+    background: var(--color-white);
+    box-shadow: 0 0 0 4px rgba(21,101,192,.1);
+}
+
+.search-icon {
+    display: flex;
+    align-items: center;
+    opacity: .45;
+    flex-shrink: 0;
+}
+
+.search-input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    outline: none;
+    font-size: 0.95rem;
+    color: var(--color-gray-900);
+    padding: 13px 0;
+    font-family: inherit;
+}
+
+.search-input::placeholder { color: var(--color-gray-500); }
+
+.clear-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    opacity: .5;
+    padding: 4px;
+    border-radius: 50%;
+    transition: opacity var(--transition), background var(--transition);
+}
+.clear-btn:hover { opacity: 1; background: var(--color-gray-200); }
+
+/* Spinner */
+.search-spinner { display: flex; align-items: center; }
+.spinner-ring {
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--color-gray-200);
+    border-top-color: var(--color-primary);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.search-hint {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 8px;
+    font-size: 0.74rem;
+    color: var(--color-gray-500);
+}
+
+/* ── Results Area ───────────────────────────── */
+.results-area {
+    padding: 20px 28px 28px;
+    flex: 1;          /* fill all remaining vertical space */
+    overflow: hidden; /* clip children, scroll is on doctors-grid */
+}
+
+/* Empty / No Results */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 24px;
+    text-align: center;
+    animation: fadeIn .4s ease;
+}
+
+.empty-illustration {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: #e3f2fd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+}
+.empty-illustration.no-results { background: var(--color-gray-200); }
+
+.empty-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--color-gray-900);
+    margin: 0 0 8px;
+}
+
+.empty-desc {
+    font-size: 0.84rem;
+    color: var(--color-gray-500);
+    max-width: 300px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Results Header */
+.results-count {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    font-size: 0.8rem;
+    color: var(--color-gray-500);
+    font-weight: 500;
+}
+
+.results-sort { color: var(--color-primary); font-weight: 600; }
+
+/* ── Doctor Cards ───────────────────────────── */
+.doctors-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    /* Each card ~88px + 10px gap. 5 cards ≈ 450px.
+       Fixed at ~2.5 cards visible so scroll is obvious */
+    max-height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 4px; /* prevents card border clipping under scrollbar */
+    scroll-behavior: smooth;
+}
+
+/* Custom scrollbar styling */
+.doctors-grid::-webkit-scrollbar {
+    width: 5px;
+}
+.doctors-grid::-webkit-scrollbar-track {
+    background: var(--color-gray-100);
+    border-radius: 10px;
+}
+.doctors-grid::-webkit-scrollbar-thumb {
+    background: var(--color-gray-200);
+    border-radius: 10px;
+}
+.doctors-grid::-webkit-scrollbar-thumb:hover {
+    background: var(--color-primary-light);
+}
+
+.doctor-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--color-white);
+    border: 2px solid var(--color-gray-200);
+    border-radius: var(--radius-md);
+    padding: 16px 20px;
+    cursor: default;
+    transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    animation: slideUp .3s ease both;
+}
+
+.doctor-card:nth-child(1) { animation-delay: .04s; }
+.doctor-card:nth-child(2) { animation-delay: .08s; }
+.doctor-card:nth-child(3) { animation-delay: .12s; }
+.doctor-card:nth-child(4) { animation-delay: .16s; }
+.doctor-card:nth-child(5) { animation-delay: .20s; }
+
+.doctor-card:hover {
+    transform: translateY(-3px) scale(1.012);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--color-primary-light);
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Avatar */
+.doctor-avatar {
+    position: relative;
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform var(--transition);
+}
+
+.doctor-card:hover .doctor-avatar { transform: scale(1.08); }
+
+.avatar-initials {
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--color-white);
+    letter-spacing: -0.02em;
+}
+
+.avatar-badge {
+    position: absolute;
+    bottom: -1px;
+    right: -1px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--color-success);
+    border: 2px solid var(--color-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Doctor Info */
+.doctor-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.doctor-name {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin: 0 0 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.doctor-dept,
+.doctor-hospital {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.78rem;
+    color: var(--color-gray-500);
+    margin-bottom: 3px;
+}
+
+.doctor-dept span,
+.doctor-hospital span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Rating */
+.doctor-rating-block {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    margin-left: auto;
+}
+
+.rating-circle {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ffc107 0%, #ff8f00 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(255,193,7,.4);
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.doctor-card:hover .rating-circle {
+    transform: scale(1.1);
+    box-shadow: 0 4px 16px rgba(255,193,7,.5);
+}
+
+.rating-value {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--color-white);
+}
+
+.rating-label {
+    font-size: 0.62rem;
+    color: var(--color-gray-500);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+}
+
+/* ── Utility ────────────────────────────────── */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@media (max-width: 600px) {
+    .section-header  { padding: 20px 18px; }
+    .search-container, .results-area { padding-left: 16px; padding-right: 16px; }
+    .doctor-card { padding: 14px 16px; }
+}

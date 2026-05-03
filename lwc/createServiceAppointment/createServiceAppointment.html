@@ -1,0 +1,209 @@
+<template>
+    <template if:true={isReady}>
+        <div class="booking-form">
+            <div class="form-hero">
+                <p class="form-kicker">Schedule a Visit</p>
+                <h2 class="form-title">{formTitle}</h2>
+                <p class="form-copy">{formCopy}</p>
+            </div>
+
+            <template if:true={errorMessage}>
+                <div class="form-alert" role="alert">
+                    {errorMessage}
+                </div>
+            </template>
+
+            <template if:true={isSaving}>
+                <div class="spinner-wrap">
+                    <lightning-spinner size="small" alternative-text="Saving appointment"></lightning-spinner>
+                </div>
+            </template>
+
+            <div class="form-panel">
+                <div class="panel-title-row">
+                    <div>
+                        <p class="panel-kicker">Appointment details</p>
+                        <h3 class="panel-title">Visit timing</h3>
+                    </div>
+                    <p class="panel-tip">Each appointment reserves a fixed 30-minute slot.</p>
+                </div>
+
+                <div class="field-grid">
+                    <div class="field-group">
+                        <label class="field-label" for="appointmentDate">Date</label>
+                        <lightning-input
+                            id="appointmentDate"
+                            type="date"
+                            variant="label-hidden"
+                            data-field="date"
+                            value={form.date}
+                            onchange={handleFieldChange}
+                            disabled={isSaving}
+                        >
+                        </lightning-input>
+                    </div>
+
+                    <div class="field-group">
+                        <label class="field-label" for="appointmentDurationReadonly">Duration</label>
+                        <div id="appointmentDurationReadonly" class="readonly-field is-filled">
+                            <div class="readonly-value">{durationDisplayValue}</div>
+                            <div class="readonly-hint">This portal books one patient per 30-minute visit.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-panel">
+                <div class="panel-title-row">
+                    <div>
+                        <p class="panel-kicker">Care provider</p>
+                        <h3 class="panel-title">{providerPanelTitle}</h3>
+                    </div>
+                    <p class="panel-tip">{providerPanelTip}</p>
+                </div>
+
+                <div class="field-grid">
+                    <div class="field-group">
+                        <label class="field-label" for="doctorSearch">Doctor</label>
+                        <template if:true={showDoctorLookup}>
+                            <div class="lookup-shell">
+                                <lightning-input
+                                    id="doctorSearch"
+                                    type="text"
+                                    variant="label-hidden"
+                                    value={form.doctorQuery}
+                                    placeholder="Search doctors..."
+                                    onchange={handleDoctorInput}
+                                    onkeyup={handleDoctorInput}
+                                    onfocus={handleDoctorFocus}
+                                    onblur={handleDoctorBlur}
+                                    disabled={isSaving}
+                                >
+                                </lightning-input>
+
+                                <template if:true={showDoctorMenu}>
+                                    <div class="lookup-menu">
+                                        <template if:true={isSearchingDoctors}>
+                                            <div class="lookup-message">Searching doctors...</div>
+                                        </template>
+
+                                        <template if:true={hasDoctorOptions}>
+                                            <template for:each={doctorOptions} for:item="option">
+                                                <button
+                                                    key={option.id}
+                                                    class="lookup-option"
+                                                    type="button"
+                                                    data-id={option.id}
+                                                    onclick={handleSelectDoctor}
+                                                >
+                                                    <span class="lookup-label">{option.displayLabel}</span>
+                                                    <template if:true={option.caption}>
+                                                        <span class="lookup-caption">{option.caption}</span>
+                                                    </template>
+                                                </button>
+                                            </template>
+                                        </template>
+
+                                        <template if:true={showNoDoctorResults}>
+                                            <div class="lookup-message">No matching doctors found.</div>
+                                        </template>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+
+                        <template if:false={showDoctorLookup}>
+                            <div class={doctorStateClass}>
+                                <div class="readonly-value">{doctorDisplayValue}</div>
+                                <div class="readonly-hint">{doctorHelpText}</div>
+                            </div>
+                        </template>
+                    </div>
+
+                    <div class="field-group">
+                        <label class="field-label" for="providerAccountReadonly">Hospital</label>
+                        <div
+                            id="providerAccountReadonly"
+                            class={accountStateClass}
+                            aria-live="polite"
+                        >
+                            <div class="readonly-value">{accountDisplayValue}</div>
+                            <div class="readonly-hint">{accountHelpText}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <template if:true={hasSelectedDoctor}>
+                    <div class="selection-banner">
+                        <span class="selection-label">Selected doctor</span>
+                        <span class="selection-value">{selectedDoctorName}</span>
+                    </div>
+                </template>
+            </div>
+
+            <div class="form-panel">
+                <div class="panel-title-row">
+                    <div>
+                        <p class="panel-kicker">Availability</p>
+                        <h3 class="panel-title">Choose an open time slot</h3>
+                    </div>
+                    <p class="panel-tip">Only slots inside the doctor&apos;s working hours are shown.</p>
+                </div>
+
+                <div class="field-group field-group-full">
+                    <label class="field-label" for="slotPicker">Available Start Time</label>
+                    <lightning-combobox
+                        id="slotPicker"
+                        variant="label-hidden"
+                        value={form.selectedSlotStartGmt}
+                        options={slotOptions}
+                        placeholder="Select an available slot"
+                        onchange={handleSlotChange}
+                        disabled={slotPickerDisabled}
+                    >
+                    </lightning-combobox>
+                </div>
+
+                <template if:true={isLoadingSlots}>
+                    <div class="slot-status">Loading available slots...</div>
+                </template>
+
+                <template if:true={showNoSlotsMessage}>
+                    <div class="slot-status slot-status-muted">
+                        No open 30-minute slots are available for this date.
+                    </div>
+                </template>
+            </div>
+
+            <div class="form-panel">
+                <div class="panel-title-row">
+                    <div>
+                        <p class="panel-kicker">Visit notes</p>
+                        <h3 class="panel-title">Add context</h3>
+                    </div>
+                    <p class="panel-tip">Optional, but helpful for care coordination.</p>
+                </div>
+
+                <div class="field-group field-group-full">
+                    <label class="field-label" for="appointmentDescription">Description</label>
+                    <lightning-textarea
+                        id="appointmentDescription"
+                        variant="label-hidden"
+                        data-field="description"
+                        value={form.description}
+                        onchange={handleFieldChange}
+                        disabled={isSaving}
+                        placeholder="Reason for visit, symptoms, or anything the care team should know..."
+                    >
+                    </lightning-textarea>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template if:false={isReady}>
+        <div class="spinner-wrap">
+            <lightning-spinner alternative-text="Loading appointment form"></lightning-spinner>
+        </div>
+    </template>
+</template>

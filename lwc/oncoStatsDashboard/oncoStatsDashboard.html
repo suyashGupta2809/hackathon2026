@@ -1,0 +1,151 @@
+<template>
+    <div class="stats-wrapper">
+
+        <!-- Loading Skeleton -->
+        <template if:true={isLoading}>
+            <div class="stats-grid">
+                <div class="stat-card skeleton"></div>
+                <div class="stat-card skeleton"></div>
+                <div class="stat-card skeleton"></div>
+                <div class="stat-card skeleton"></div>
+            </div>
+        </template>
+
+        <!-- Error -->
+        <template if:true={hasError}>
+            <div class="stats-error" role="alert">
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <circle cx="8" cy="8" r="6" stroke="#DC2626" stroke-width="1.5"/>
+                    <path d="M8 5v3M8 11v.5" stroke="#DC2626" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                {errorMessage}
+                <button class="retry-btn" onclick={handleRetry}>Retry</button>
+            </div>
+        </template>
+
+        <!-- Stat Cards -->
+        <template if:false={isLoading}>
+        <div class="stats-grid" role="list">
+
+            <!-- Card 1 — Upcoming Appointments -->
+            <div class="stat-card stat-card-blue"
+                 role="listitem"
+                 onclick={handleAppointmentsClick}
+                 tabindex="0"
+                 aria-label="Upcoming appointments: {upcomingAppointments}">
+                <div class="stat-top">
+                    <div class="stat-icon-wrap stat-icon-blue">
+                        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                            <rect x="2" y="4" width="16" height="14" rx="2"
+                                  stroke="currentColor" stroke-width="1.5"/>
+                            <path d="M6 2v4M14 2v4M2 9h16"
+                                  stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            <path d="M6 13h2M10 13h4M6 16h2"
+                                  stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="stat-trend">
+                        <template if:true={appointmentTrendUp}>
+                            <svg viewBox="0 0 12 12" fill="none" class="trend-up" aria-label="Trending up">
+                                <path d="M2 9l4-4 2 2 4-4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                                <path d="M8 3h4v4"          stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                            </svg>
+                        </template>
+                    </div>
+                </div>
+                <div class="stat-value">{upcomingAppointments}</div>
+                <div class="stat-label">Upcoming Appointments</div>
+                <div class="stat-footer">
+                    <span class="badge badge-blue">{nextAppointmentLabel}</span>
+                </div>
+            </div>
+
+            <!-- Card 2 — Care Team -->
+            <div class="stat-card stat-card-green"
+                 role="listitem"
+                 onclick={handleCareTeamClick}
+                 tabindex="0"
+                 aria-label="Care team members: {careTeamMembers}">
+                <div class="stat-top">
+                    <div class="stat-icon-wrap stat-icon-green">
+                        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                            <circle cx="7"  cy="6"  r="3"   stroke="currentColor" stroke-width="1.5"/>
+                            <circle cx="14" cy="6"  r="2.5" stroke="currentColor" stroke-width="1.5"/>
+                            <path d="M1 17c0-3.3 2.7-6 6-6s6 2.7 6 6"
+                                  stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            <path d="M14 11c2.2.5 4 2.6 4 5"
+                                  stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="stat-value">{careTeamMembers}</div>
+                <div class="stat-label">Care Team Members</div>
+                <div class="stat-footer">
+                    <span class="badge badge-green">All Active</span>
+                    <span class="stat-sub-text">{leadDoctorName}</span>
+                </div>
+            </div>
+
+            <!-- Card 3 — Active Care Plans -->
+           <!-- <div class="stat-card stat-card-amber"
+                 role="listitem"
+                 onclick={handleCarePlanClick}
+                 tabindex="0"
+                 aria-label="Active care plans: {activeCarePlans}">
+                <div class="stat-top">
+                    <div class="stat-icon-wrap stat-icon-amber">
+                        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                            <path d="M10 2l2.5 5 5.5.8-4 3.9.9 5.5L10 14.5 5.1 17.2l.9-5.5-4-3.9L7.5 7z"
+                                  stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="stat-value">{activeCarePlans}</div>
+                <div class="stat-label">Active Care Plans</div>
+                <div class="stat-footer">
+                    <template if:true={hasCarePlanReviewDue}>
+                        <span class="badge badge-amber">Review Due</span>
+                    </template>
+                    <template if:false={hasCarePlanReviewDue}>
+                        <span class="badge badge-green">On Track</span>
+                    </template>
+                    <span class="stat-sub-text">{carePlanProgressLabel}</span>
+                </div>
+            </div> -->
+
+            <!-- Card 4 — Unread Messages -->
+          <!--  <div class="stat-card stat-card-red"
+                 role="listitem"
+                 onclick={handleMessagesClick}
+                 tabindex="0"
+                 aria-label="Unread messages: {unreadMessages}">
+                <div class="stat-top">
+                    <div class="stat-icon-wrap stat-icon-red">
+                        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                            <path d="M10 3a7 7 0 017 7c0 3.9-3.1 7-7 7H4l-2 2V10a7 7 0 017-7z"
+                                  stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                            <path d="M7 10h6M7 7h3"
+                                  stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <template if:true={hasUrgentMessages}>
+                        <div class="urgent-dot" aria-label="Urgent messages"></div>
+                    </template>
+                </div>
+                <div class="stat-value">{unreadMessages}</div>
+                <div class="stat-label">Unread Messages</div>
+                <div class="stat-footer">
+                    <template if:true={hasUrgentMessages}>
+                        <span class="badge badge-red">{urgentMessages} Urgent</span>
+                    </template>
+                    <template if:false={hasUrgentMessages}>
+                        <span class="badge badge-gray">No urgent</span>
+                    </template>
+                </div>
+            </div> -->
+
+        </div>
+        </template>
+
+    </div>
+</template>

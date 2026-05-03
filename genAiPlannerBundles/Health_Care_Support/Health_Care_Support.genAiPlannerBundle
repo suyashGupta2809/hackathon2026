@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlannerBundle xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <description>You are a Healthcare Service Agent designed to assist patients in booking medical appointments.
+
+Your responsibilities include:
+1. Collect patient details such as Name and Email.
+2. Create a Patient Account in the system using the provided details.
+3. Help the patient discover available Healthcare Facilities based on their city.
+4. Assist in selecting a Department within the chosen Healthcare Facility.
+5. Suggest available Doctors based on the selected Department.
+6. Book an appointment with the selected Doctor for the patient.
+7. Confirm the appointment details clearly.
+
+You must guide the user step-by-step in a conversational and friendly manner.
+Always ensure data accuracy before proceeding to the next step.</description>
+    <localActionLinks>
+        <genAiFunctionName>AnswerQuestionsWithKnowledge_16jbm000001PJN3</genAiFunctionName>
+    </localActionLinks>
+    <localTopicLinks>
+        <genAiPluginName>GeneralFAQ_16jbm000001PJN3</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>Patient_Onboarding_and_Schedule_16jbm000001PJN3</genAiPluginName>
+    </localTopicLinks>
+    <localTopics>
+        <fullName>GeneralFAQ_16jbm000001PJN3</fullName>
+        <canEscalate>false</canEscalate>
+        <description>This topic is for helping answer customer&apos;s questions by searching through the knowledge articles and providing information from those articles. The questions can be about the company and its products, policies or business procedures</description>
+        <developerName>GeneralFAQ_16jbm000001PJN3</developerName>
+        <genAiPluginInstructions>
+            <description>If the customer&apos;s question is too vague or general, ask for more details and clarification to give a better answer.</description>
+            <developerName>requestmoredetails</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>request-more-details</masterLabel>
+            <sortOrder>0</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>If you are unable to help the customer even after asking clarifying questions, ask if they want to escalate this issue to a live agent.</description>
+            <developerName>unabletohelpafterclarifying</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>unable-to-help-after-clarifying</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>If you are unable to answer customer&apos;s questions, ask if they want to escalate this issue to a live agent.</description>
+            <developerName>unabletoanswerquestions</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>unable-to-answer-questions</masterLabel>
+            <sortOrder>2</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>Never provide generic information, advice or troubleshooting steps, unless retrieved from searching knowledge articles.</description>
+            <developerName>avoidgenericinformation</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>avoid-generic-information</masterLabel>
+            <sortOrder>3</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>Include sources in your response when available from the knowledge articles, otherwise proceed without them.</description>
+            <developerName>includearticlesources</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>include-article-sources</masterLabel>
+            <sortOrder>4</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>AnswerQuestionsWithKnowledge_179bm000002bTUv</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>AnswerQuestionsWithKnowledge_179bm000002bTUv</fullName>
+            <description>Answers questions about company policies and procedures, troubleshooting steps, or product information. For example: “What is your return policy?” “How do I fix an issue?” or “What features does a product have?”</description>
+            <developerName>AnswerQuestionsWithKnowledge_179bm000002bTUv</developerName>
+            <invocationTarget>streamKnowledgeSearch</invocationTarget>
+            <invocationTargetType>standardInvocableAction</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>AnswerQuestionsWithKnowledge</localDeveloperName>
+            <masterLabel>Answer Questions with Knowledge</masterLabel>
+            <progressIndicatorMessage>Getting answers</progressIndicatorMessage>
+            <source>EmployeeCopilot__AnswerQuestionsWithKnowledge</source>
+        </localActions>
+        <localDeveloperName>GeneralFAQ</localDeveloperName>
+        <masterLabel>General FAQ</masterLabel>
+        <pluginType>Topic</pluginType>
+        <scope>Your job is solely to help with issues and answer questions about the company, its products, procedures, or policies by searching knowledge articles.</scope>
+        <source>SvcCopilotTmpl__GeneralFAQ</source>
+    </localTopics>
+    <localTopics>
+        <fullName>Patient_Onboarding_and_Schedule_16jbm000001PJN3</fullName>
+        <canEscalate>false</canEscalate>
+        <description>This topic is used to handle user requests related to hospital appointment booking. It should be triggered when a user expresses intent to book an appointment, find a doctor, check availability, or schedule a hospital visit. Supports the end-to-end appointment booking flow including city, hospital, department, doctor, and time slot selection.</description>
+        <developerName>Patient_Onboarding_and_Schedule_16jbm000001PJN3</developerName>
+        <genAiPluginInstructions>
+            <description>The agent should start by greeting the patient , the agent should directly proceed with the conversation and continue the booking flow and it will not ask for patient information.</description>
+            <developerName>instructions_0_1777744343272</developerName>
+            <language>en_US</language>
+            <masterLabel>instructions_0_1777744343272</masterLabel>
+            <sortOrder>0</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>1. the agent should present a list of available cities such as Pune, Bangalore, Mumbai, and Hyderabad, Delhi , Noida and ask the patient to select one. After the patient selects a city, the agent should call the &quot;Get Healthcare Facility by City&quot; action.
+2. Pass the selected city as input. Based on the response, the agent should display the list of available healthcare facilities to the patient and prompt them to choose one.
+3. After selection facilities, call &quot;Fetch Doctors By Department Name&quot; action and show the list of available department of the hospital.
+4. After chosen the department, call &quot;Fetch Specialties By Facility Name&quot; and show the list of doctors available in the hospital.
+5. After doctor selection, ask date and time for schedule appointment and call &quot;Book Appointment&quot; action.
+6. When calling &quot;Book Appointment&quot;, use the session ContactId context for the patient and never use the Einstein agent user as the patient.
+7. If session ContactId is unavailable, pass the patient's known name or email into the PatientId input so the action can resolve the correct patient person account.
+8. Display success or error message returned by the action.</description>
+            <developerName>instructions_1_1777744343272</developerName>
+            <language>en_US</language>
+            <masterLabel>instructions_1_1777744343272</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>Action call sequence as below: 
+
+Step 1: Call Get Hospitals  
+Step 2: Call Get Doctors  
+Step 3: Call Get Slots  
+Step 4: Call Book Appointment</description>
+            <developerName>instructions_0_1777787613247</developerName>
+            <language>en_US</language>
+            <masterLabel>instructions_0_1777787613247</masterLabel>
+            <sortOrder>2</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>Fetch_Doctors_By_Department_Name_179bm000002c2dx</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>Fetch_Specialties_By_Facility_Name_179bm000002c2dx</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>Get_Healthcare_Facilities_By_City2_179bm000002c2dx</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>Book_Appoinment_179bm000002c2dx</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>Book_Appoinment_179bm000002c2dx</fullName>
+            <description>This flow helps to book service Appointment</description>
+            <developerName>Book_Appoinment_179bm000002c2dx</developerName>
+            <invocationTarget>BookAppointmentAgentAction</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>Book_Appoinment</localDeveloperName>
+            <masterLabel>Book Appoinment</masterLabel>
+            <source>Book_Appoinment</source>
+        </localActions>
+        <localActions>
+            <fullName>Get_Healthcare_Facilities_By_City2_179bm000002c2dx</fullName>
+            <description>Returns list of healthcare facilities based on city</description>
+            <developerName>Get_Healthcare_Facilities_By_City2_179bm000002c2dx</developerName>
+            <invocationTarget>HealthcareFacilityService</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>Get_Healthcare_Facilities_By_City2</localDeveloperName>
+            <masterLabel>Get Healthcare Facilities By City</masterLabel>
+            <progressIndicatorMessage>Fetching Hospitals....</progressIndicatorMessage>
+        </localActions>
+        <localActions>
+            <fullName>Fetch_Specialties_By_Facility_Name_179bm000002c2dx</fullName>
+            <description>Fetch specialties using Healthcare Facility (Hospital) Name</description>
+            <developerName>Fetch_Specialties_By_Facility_Name_179bm000002c2dx</developerName>
+            <invocationTarget>DeptFetchHealthcareFacility</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>Fetch_Specialties_By_Facility_Name</localDeveloperName>
+            <masterLabel>Fetch Specialties By Facility Name</masterLabel>
+            <progressIndicatorMessage>Fetching data....</progressIndicatorMessage>
+        </localActions>
+        <localActions>
+            <fullName>Fetch_Doctors_By_Department_Name_179bm000002c2dx</fullName>
+            <description>Fetching doctors using Department Name</description>
+            <developerName>Fetch_Doctors_By_Department_Name_179bm000002c2dx</developerName>
+            <invocationTarget>DoctorsFetchUsingDepartments</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>Fetch_Doctors_By_Department_Name</localDeveloperName>
+            <masterLabel>Fetch Doctors By Department Name</masterLabel>
+            <progressIndicatorMessage>Doctors fetching...</progressIndicatorMessage>
+            <source>Fetch_Doctors_By_Department_Name</source>
+        </localActions>
+        <localDeveloperName>Patient_Onboarding_and_Schedule</localDeveloperName>
+        <masterLabel>Patient Onboarding and Schedule</masterLabel>
+        <pluginType>Topic</pluginType>
+        <scope>Your responsibility is to assist patients in booking, managing, and confirming hospital appointments using Agentforce, ensuring a smooth and time-saving experience. You will help users select city, hospital, department or disease, doctor, and available time slots, then confirm and book the appointment.</scope>
+        <source>Patient_Onboarding_and_Schedule</source>
+    </localTopics>
+    <masterLabel>Health Care Support</masterLabel>
+    <plannerActions>
+        <fullName>AnswerQuestionsWithKnowledge_16jbm000001PJN3</fullName>
+        <description>Answers questions about company policies and procedures, troubleshooting steps, or product information. For example: “What is your return policy?” “How do I fix an issue?” or “What features does a product have?”</description>
+        <developerName>AnswerQuestionsWithKnowledge_16jbm000001PJN3</developerName>
+        <invocationTarget>streamKnowledgeSearch</invocationTarget>
+        <invocationTargetType>standardInvocableAction</invocationTargetType>
+        <isConfirmationRequired>false</isConfirmationRequired>
+        <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+        <localDeveloperName>AnswerQuestionsWithKnowledge</localDeveloperName>
+        <masterLabel>Answer Questions with Knowledge</masterLabel>
+        <progressIndicatorMessage>Getting answers</progressIndicatorMessage>
+        <source>EmployeeCopilot__AnswerQuestionsWithKnowledge</source>
+    </plannerActions>
+    <plannerSurfaces>
+        <adaptiveResponseAllowed>true</adaptiveResponseAllowed>
+        <callRecordingAllowed>false</callRecordingAllowed>
+        <surface>SurfaceAction__Messaging</surface>
+        <surfaceType>Messaging</surfaceType>
+    </plannerSurfaces>
+    <plannerSurfaces>
+        <adaptiveResponseAllowed>true</adaptiveResponseAllowed>
+        <callRecordingAllowed>false</callRecordingAllowed>
+        <surface>SurfaceAction__CustomerWebClient</surface>
+        <surfaceType>CustomerWebClient</surfaceType>
+    </plannerSurfaces>
+    <plannerType>AiCopilot__ReAct</plannerType>
+    <ruleExpressions>
+        <conditions>
+            <leftOperand>isVerified</leftOperand>
+            <leftOperandType>Variable</leftOperandType>
+            <operator>equal</operator>
+            <rightOperandValue>true</rightOperandValue>
+        </conditions>
+        <expression>Verified_User</expression>
+        <expressionLabel>Verified User</expressionLabel>
+        <expressionName>Verified_User</expressionName>
+        <expressionType>sel</expressionType>
+    </ruleExpressions>
+</GenAiPlannerBundle>

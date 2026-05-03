@@ -1,0 +1,21 @@
+.slot {
+    background-color: #f4f6f9;
+}
+.slot.clickable:hover {
+    background-color: #d1fae5;
+    border-color: #10b981;
+}
+.slot.disabled {
+    background-color: #fee2e2;
+    color: #b91c1c;
+    cursor: not-allowed;
+}
+.slot.selected {
+    background-color: #10b981 !important;
+    color: white;
+    border-color: #10b981;
+}
+.slot-container {
+    max-height: 300px;
+    overflow-y: auto;
+}

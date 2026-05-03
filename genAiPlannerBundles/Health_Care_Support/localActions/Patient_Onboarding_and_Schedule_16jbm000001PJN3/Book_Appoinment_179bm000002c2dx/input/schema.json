@@ -1,0 +1,50 @@
+{
+  "required" : [ "AccountId", "DateTimeValue", "DoctorId" ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "AccountId" : {
+      "title" : "AccountId",
+      "description" : "This is AccountId",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "DateTimeValue" : {
+      "title" : "DateTimeValue",
+      "description" : "This variable is use to get schedule date time from user.",
+      "lightning:type" : "lightning__dateTimeStringType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : true
+    },
+    "DoctorId" : {
+      "title" : "DoctorId",
+      "description" : "This is doctorId",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "PatientId" : {
+      "title" : "PatientId",
+      "description" : "Patient reference from conversation. Pass the patient AccountId or ContactId when known; otherwise pass the patient's name or email.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : true
+    },
+    "ContactId" : {
+      "title" : "ContactId",
+      "description" : "Messaging end-user ContactId / patient contact context.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "UserId" : {
+      "title" : "UserId",
+      "description" : "Optional current Salesforce user id when available.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType",
+  "lightning:textIndexed" : true
+}

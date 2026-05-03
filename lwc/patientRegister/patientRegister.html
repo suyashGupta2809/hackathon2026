@@ -1,0 +1,454 @@
+<template>
+    <div class="page-wrapper">
+        <div class="left-panel">
+            <div class="brand">
+                <div class="brand-icon">
+                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                        <path d="M14 2L26 8V20L14 26L2 20V8L14 2Z" fill="white" fill-opacity="0.9"></path>
+                        <path d="M14 8V20M8 14H20" stroke="#0EA5E9" stroke-width="2.5" stroke-linecap="round"></path>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-name">Onco Global</span>
+                    <span class="brand-sub">DIGITAL HEALTH PLATFORM</span>
+                </div>
+            </div>
+
+            <div class="left-content">
+                <div class="badge">
+                    <span class="badge-dot"></span>
+                    <span>AI-Powered Health Care</span>
+                </div>
+                <h1 class="left-title">Start Your<br />Care Journey<br /><span class="highlight">Today</span></h1>
+                <p class="left-desc">Join thousands of patients navigating their cancer care journey with intelligent, compassionate support from our Agentforce AI.</p>
+
+                <div class="step-progress">
+                    <div class="step-label">REGISTRATION PROGRESS</div>
+                    <div class="steps">
+                        <template for:each={steps} for:item="step">
+                            <div key={step.id} class={step.cls}>
+                                <div class="step-circle">
+                                    <template if:true={step.completed}>
+                                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                                            <path d="M2 7L6 11L12 3" stroke="white" stroke-width="2" stroke-linecap="round"></path>
+                                        </svg>
+                                    </template>
+                                    <template if:false={step.completed}>
+                                        <span>{step.num}</span>
+                                    </template>
+                                </div>
+                                <span class="step-name">{step.label}</span>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+
+                <div class="left-stats">
+                    <div class="stat"><span class="stat-num">200+</span><span class="stat-lbl">SPECIALISTS</span></div>
+                    <div class="stat"><span class="stat-num">24/7</span><span class="stat-lbl">AI SUPPORT</span></div>
+                    <div class="stat"><span class="stat-num">98%</span><span class="stat-lbl">SATISFACTION</span></div>
+                </div>
+            </div>
+
+            <div class="left-footer">
+                <span>HIPAA Compliant</span>
+                <span>256-bit Encrypted</span>
+                <span>Salesforce Identity</span>
+            </div>
+
+            <div class="orb orb1"></div>
+            <div class="orb orb2"></div>
+        </div>
+
+        <div class="right-panel">
+            <div class="form-container">
+                <div class="form-header">
+                    <p class="portal-tag">PATIENT PORTAL</p>
+                    <h2 class="form-title">Create Your Account</h2>
+                    <p class="form-subtitle">{stepSubtitle}</p>
+                    <div class="progress-bar-wrap">
+                        <div class="progress-bar" style={progressStyle}></div>
+                    </div>
+                    <div class="step-counter">Step {currentStep} of 4</div>
+                </div>
+
+                <template if:true={errorMessage}>
+                    <div class="banner error-banner">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <circle cx="8" cy="8" r="7" stroke="#EF4444" stroke-width="1.5"></circle>
+                            <path d="M8 5v3M8 11v.5" stroke="#EF4444" stroke-width="1.5" stroke-linecap="round"></path>
+                        </svg>
+                        {errorMessage}
+                    </div>
+                </template>
+
+                <template if:true={successMessage}>
+                    <div class="banner success-banner">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <circle cx="8" cy="8" r="7" stroke="#10B981" stroke-width="1.5"></circle>
+                            <path d="M5 8l2 2 4-4" stroke="#10B981" stroke-width="1.5" stroke-linecap="round"></path>
+                        </svg>
+                        {successMessage}
+                    </div>
+                </template>
+
+                <template if:true={isStep1}>
+                    <div class="step-form fade-in">
+                        <div class="form-row">
+                            <div class="field-group">
+                                <label class="field-label">First Name <span class="required">*</span></label>
+                                <div class="input-wrap">
+                                    <svg class="input-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                        <circle cx="8" cy="5" r="3" stroke="#94A3B8" stroke-width="1.5"></circle>
+                                        <path d="M2 14c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round"></path>
+                                    </svg>
+                                    <input type="text" class="form-input" placeholder="Enter first name" data-field="firstName" value={formData.firstName} onchange={handleInputChange} />
+                                </div>
+                            </div>
+                            <div class="field-group">
+                                <label class="field-label">Last Name <span class="required">*</span></label>
+                                <div class="input-wrap">
+                                    <svg class="input-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                        <circle cx="8" cy="5" r="3" stroke="#94A3B8" stroke-width="1.5"></circle>
+                                        <path d="M2 14c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round"></path>
+                                    </svg>
+                                    <input type="text" class="form-input" placeholder="Enter last name" data-field="lastName" value={formData.lastName} onchange={handleInputChange} />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="field-group">
+                                <label class="field-label">Date of Birth <span class="required">*</span></label>
+                                <div class="input-wrap">
+                                    <svg class="input-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                        <rect x="2" y="3" width="12" height="11" rx="1.5" stroke="#94A3B8" stroke-width="1.5"></rect>
+                                        <path d="M5 1v2M11 1v2M2 7h12" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round"></path>
+                                    </svg>
+                                    <input type="date" class="form-input" data-field="dateOfBirth" value={formData.dateOfBirth} onchange={handleInputChange} />
+                                </div>
+                            </div>
+                            <div class="field-group">
+                                <label class="field-label">Gender <span class="required">*</span></label>
+                                <div class="input-wrap">
+                                    <svg class="input-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                        <circle cx="8" cy="7" r="4" stroke="#94A3B8" stroke-width="1.5"></circle>
+                                        <path d="M8 11v4M6 13h4" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round"></path>
+                                    </svg>
+                                    <select class="form-input form-select" data-field="gender" onchange={handleInputChange}>
+                                        <option value="">Select gender</option>
+                                        <option value="Male">Male</option>
+                                        <option value="Female">Female</option>
+                                        <option value="Non-binary">Non-binary</option>
+                                        <option value="Prefer not to say">Prefer not to say</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="field-group">
+                            <label class="field-label">Blood Group</label>
+                            <div class="blood-group-grid">
+                                <template for:each={bloodGroupsComputed} for:item="bg">
+                                    <button type="button" key={bg.value} class={bg.cls} data-value={bg.value} onclick={selectBloodGroup}>{bg.value}</button>
+                                </template>
+                            </div>
+                        </div>
+
+                        <div class="field-group">
+                            <label class="field-label">National ID / Passport Number</label>
+                            <div class="input-wrap">
+                                <svg class="input-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <rect x="2" y="3" width="12" height="10" rx="1.5" stroke="#94A3B8" stroke-width="1.5"></rect>
+                                    <path d="M5 7h6M5 10h4" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round"></path>
+                                </svg>
+                                <input type="text" class="form-input" placeholder="Optional" data-field="nationalId" value={formData.nationalId} onchange={handleInputChange} />
+                            </div>
+                        </div>
+                    </div>
+                </template>
+
+                <template if:true={isStep2}>
+                    <div class="step-form fade-in">
+                        <div class="field-group">
+                            <label class="field-label">Email Address <span class="required">*</span></label>
+                            <div class="input-wrap">
+                                <svg class="input-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <rect x="2" y="4" width="12" height="8" rx="1.5" stroke="#94A3B8" stroke-width="1.5"></rect>
+                                    <path d="M2 5l6 4 6-4" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round"></path>
+                                </svg>
+                                <input type="email" class="form-input" placeholder="your@email.com" data-field="email" value={formData.email} onchange={handleInputChange} />
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="field-group">
+                                <label class="field-label">Country Code</label>
+                                <div class="input-wrap">
+                                    <select class="form-input form-select" data-field="countryCode" onchange={handleInputChange}>
+                                        <option value="+91">India +91</option>
+                                        <option value="+1">USA +1</option>
+                                        <option value="+44">UK +44</option>
+                                        <option value="+971">UAE +971</option>
+                                        <option value="+65">Singapore +65</option>
+                                        <option value="+61">Australia +61</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="field-group field-group-wide">
+                                <label class="field-label">Mobile Number <span class="required">*</span></label>
+                                <div class="input-wrap">
+                                    <svg class="input-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                        <rect x="5" y="1" width="6" height="14" rx="1.5" stroke="#94A3B8" stroke-width="1.5"></rect>
+                                        <circle cx="8" cy="12" r="0.75" fill="#94A3B8"></circle>
+                                    </svg>
+                                    <input type="tel" class="form-input" placeholder="9876543210" data-field="phone" value={formData.phone} onchange={handleInputChange} />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="field-group">
+                            <label class="field-label">Address Line 1 <span class="required">*</span></label>
+                            <div class="input-wrap">
+                                <svg class="input-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M8 2C5.79 2 4 3.79 4 6c0 3 4 8 4 8s4-5 4-8c0-2.21-1.79-4-4-4z" stroke="#94A3B8" stroke-width="1.5"></path>
+                                    <circle cx="8" cy="6" r="1.5" stroke="#94A3B8" stroke-width="1.5"></circle>
+                                </svg>
+                                <input type="text" class="form-input" placeholder="House/Flat No, Street" data-field="addressLine1" value={formData.addressLine1} onchange={handleInputChange} />
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="field-group">
+                                <label class="field-label">City <span class="required">*</span></label>
+                                <input type="text" class="form-input no-icon" placeholder="City" data-field="city" value={formData.city} onchange={handleInputChange} />
+                            </div>
+                            <div class="field-group">
+                                <label class="field-label">State</label>
+                                <input type="text" class="form-input no-icon" placeholder="State" data-field="state" value={formData.state} onchange={handleInputChange} />
+                            </div>
+                            <div class="field-group">
+                                <label class="field-label">PIN Code</label>
+                                <input type="text" class="form-input no-icon" placeholder="000000" data-field="pinCode" value={formData.pinCode} onchange={handleInputChange} />
+                            </div>
+                        </div>
+
+                        <div class="field-group">
+                            <label class="field-label">Emergency Contact Name</label>
+                            <div class="input-wrap">
+                                <svg class="input-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <circle cx="8" cy="5" r="3" stroke="#94A3B8" stroke-width="1.5"></circle>
+                                    <path d="M2 14c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round"></path>
+                                </svg>
+                                <input type="text" class="form-input" placeholder="Emergency contact full name" data-field="emergencyContact" value={formData.emergencyContact} onchange={handleInputChange} />
+                            </div>
+                        </div>
+                    </div>
+                </template>
+
+                <template if:true={isStep3}>
+                    <div class="step-form fade-in">
+                        <div class="field-group">
+                            <label class="field-label">Primary Concern / Cancer Type <span class="required">*</span></label>
+                            <div class="input-wrap">
+                                <svg class="input-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M8 2v12M2 8h12" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round"></path>
+                                    <circle cx="8" cy="8" r="6" stroke="#94A3B8" stroke-width="1.5"></circle>
+                                </svg>
+                                <select class="form-input form-select" data-field="cancerType" onchange={handleInputChange}>
+                                    <option value="">Select concern type</option>
+                                    <option value="Breast Cancer">Breast Cancer</option>
+                                    <option value="Lung Cancer">Lung Cancer</option>
+                                    <option value="Colorectal Cancer">Colorectal Cancer</option>
+                                    <option value="Blood Cancer">Blood Cancer / Leukemia</option>
+                                    <option value="Brain Tumor">Brain Tumor</option>
+                                    <option value="Prostate Cancer">Prostate Cancer</option>
+                                    <option value="Cervical Cancer">Cervical Cancer</option>
+                                    <option value="Skin Cancer">Skin Cancer</option>
+                                    <option value="Liver Cancer">Liver Cancer</option>
+                                    <option value="Pancreatic Cancer">Pancreatic Cancer</option>
+                                    <option value="Screening/Prevention">Screening / Prevention</option>
+                                    <option value="Second Opinion">Seeking Second Opinion</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="field-group">
+                            <label class="field-label">Current Treatment Stage</label>
+                            <div class="stage-grid">
+                                <template for:each={treatmentStagesComputed} for:item="stage">
+                                    <button type="button" key={stage.value} class={stage.cls} data-value={stage.value} onclick={selectStage}>
+                                        <span class="stage-icon">{stage.icon}</span>
+                                        <span>{stage.label}</span>
+                                    </button>
+                                </template>
+                            </div>
+                        </div>
+
+                        <div class="field-group">
+                            <label class="field-label">Referred By</label>
+                            <div class="input-wrap">
+                                <svg class="input-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <circle cx="6" cy="5" r="2.5" stroke="#94A3B8" stroke-width="1.5"></circle>
+                                    <circle cx="12" cy="5" r="2" stroke="#94A3B8" stroke-width="1.5"></circle>
+                                    <path d="M1 13c0-2.761 2.239-5 5-5h1" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round"></path>
+                                    <path d="M10 10h4" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round"></path>
+                                </svg>
+                                <input type="text" class="form-input" placeholder="Doctor name or Hospital" data-field="referredBy" value={formData.referredBy} onchange={handleInputChange} />
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="field-group">
+                                <label class="field-label">Insurance Provider</label>
+                                <input type="text" class="form-input no-icon" placeholder="e.g. Star Health" data-field="insuranceProvider" value={formData.insuranceProvider} onchange={handleInputChange} />
+                            </div>
+                            <div class="field-group">
+                                <label class="field-label">Policy Number</label>
+                                <input type="text" class="form-input no-icon" placeholder="Policy #" data-field="policyNumber" value={formData.policyNumber} onchange={handleInputChange} />
+                            </div>
+                        </div>
+
+                        <div class="field-group">
+                            <label class="field-label">How did you hear about us?</label>
+                            <div class="input-wrap">
+                                <select class="form-input form-select" data-field="referralSource" onchange={handleInputChange}>
+                                    <option value="">Select source</option>
+                                    <option value="Doctor Referral">Doctor Referral</option>
+                                    <option value="Online Search">Online Search</option>
+                                    <option value="Social Media">Social Media</option>
+                                    <option value="Friend/Family">Friend / Family</option>
+                                    <option value="Hospital">Hospital</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+
+                <template if:true={isStep4}>
+                    <div class="step-form fade-in">
+                        <div class="field-group">
+                            <label class="field-label">Create Password <span class="required">*</span></label>
+                            <div class="input-wrap">
+                                <svg class="input-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <rect x="3" y="7" width="10" height="7" rx="1.5" stroke="#94A3B8" stroke-width="1.5"></rect>
+                                    <path d="M5 7V5a3 3 0 016 0v2" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round"></path>
+                                    <circle cx="8" cy="10.5" r="1" fill="#94A3B8"></circle>
+                                </svg>
+                                <input type={passwordType} class="form-input" placeholder="Create a strong password" data-field="password" value={formData.password} onchange={handleInputChange} />
+                                <button type="button" class="toggle-pw" onclick={togglePassword}>
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                        <ellipse cx="8" cy="8" rx="6" ry="4" stroke="#94A3B8" stroke-width="1.5"></ellipse>
+                                        <circle cx="8" cy="8" r="1.5" stroke="#94A3B8" stroke-width="1.5"></circle>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="pw-strength">
+                                <div class="pw-bar">
+                                    <div class="pw-fill" style={pwFillStyle}></div>
+                                </div>
+                                <span class="pw-label">{passwordStrengthLabel}</span>
+                            </div>
+                        </div>
+
+                        <div class="field-group">
+                            <label class="field-label">Confirm Password <span class="required">*</span></label>
+                            <div class="input-wrap">
+                                <svg class="input-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <rect x="3" y="7" width="10" height="7" rx="1.5" stroke="#94A3B8" stroke-width="1.5"></rect>
+                                    <path d="M5 7V5a3 3 0 016 0v2" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round"></path>
+                                </svg>
+                                <input type={passwordType} class="form-input" placeholder="Confirm your password" data-field="confirmPassword" value={formData.confirmPassword} onchange={handleInputChange} />
+                            </div>
+                        </div>
+
+                        <div class="field-group">
+                            <label class="field-label">Preferred Language</label>
+                            <div class="input-wrap">
+                                <select class="form-input form-select" data-field="preferredLanguage" onchange={handleInputChange}>
+                                    <option value="English">English</option>
+                                    <option value="Hindi">Hindi</option>
+                                    <option value="Tamil">Tamil</option>
+                                    <option value="Telugu">Telugu</option>
+                                    <option value="Kannada">Kannada</option>
+                                    <option value="Bengali">Bengali</option>
+                                    <option value="Marathi">Marathi</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="consent-section">
+                            <label class="consent-item">
+                                <input type="checkbox" data-field="consentTerms" checked={formData.consentTerms} onchange={handleCheckbox} />
+                                <span>I agree to the <a href="#" class="link">Terms of Service</a> and <a href="#" class="link">Privacy Policy</a> <span class="required">*</span></span>
+                            </label>
+                            <label class="consent-item">
+                                <input type="checkbox" data-field="consentHipaa" checked={formData.consentHipaa} onchange={handleCheckbox} />
+                                <span>I acknowledge this portal is HIPAA-compliant and my data is protected <span class="required">*</span></span>
+                            </label>
+                            <label class="consent-item">
+                                <input type="checkbox" data-field="consentMarketing" checked={formData.consentMarketing} onchange={handleCheckbox} />
+                                <span>Send me appointment reminders and health tips via WhatsApp/Email</span>
+                            </label>
+                        </div>
+                    </div>
+                </template>
+
+                <template if:true={isSuccess}>
+                    <div class="success-state fade-in">
+                        <div class="success-icon-wrap">
+                            <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                                <circle cx="24" cy="24" r="22" fill="#ECFDF5" stroke="#10B981" stroke-width="2"></circle>
+                                <path d="M14 24l8 8 14-14" stroke="#10B981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+                            </svg>
+                        </div>
+                        <h3 class="success-title">Account Created!</h3>
+                        <p class="success-msg">Welcome to Onco Global, {formData.firstName}. Your patient account has been successfully created. Please check your email to verify your account.</p>
+                        <div class="success-id">Patient ID: <strong>{patientId}</strong></div>
+                        <button type="button" class="btn-primary" onclick={goToLogin}>Sign In Now</button>
+                    </div>
+                </template>
+
+                <template if:false={isSuccess}>
+                    <div class="form-nav">
+                        <template if:true={showBack}>
+                            <button type="button" class="btn-secondary" onclick={prevStep} disabled={isLoading}>Back</button>
+                        </template>
+                        <template if:false={showBack}>
+                            <div></div>
+                        </template>
+
+                        <template if:false={isStep4}>
+                            <button type="button" class="btn-primary" onclick={nextStep}>Continue</button>
+                        </template>
+                        <template if:true={isStep4}>
+                            <button type="button" class="btn-primary btn-submit" onclick={handleSubmit} disabled={isLoading}>
+                                <template if:true={isLoading}>
+                                    <div class="spinner"></div>
+                                    Creating Account...
+                                </template>
+                                <template if:false={isLoading}>
+                                    Create Patient Account
+                                </template>
+                            </button>
+                        </template>
+                    </div>
+                </template>
+
+                <template if:false={isSuccess}>
+                    <p class="login-link-text">Already have an account? <a href="/login" class="link">Sign In</a></p>
+                </template>
+
+                <div class="security-badge">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                        <path d="M7 1L2 3v4c0 3 2.5 5.5 5 6 2.5-.5 5-3 5-6V3L7 1z" stroke="#0EA5E9" stroke-width="1.2"></path>
+                        <path d="M4.5 7l2 2 3-3" stroke="#0EA5E9" stroke-width="1.2" stroke-linecap="round"></path>
+                    </svg>
+                    <span>Your data is protected. HIPAA-compliant and secured by Salesforce Identity. All information is encrypted end-to-end.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>

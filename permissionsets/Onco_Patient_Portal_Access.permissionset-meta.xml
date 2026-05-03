@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <classAccesses>
+        <apexClass>OncoAgentforceController</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <description>Automatically assigned to patients created through the Onco Patient Portal. Add this permission set to the site's Members list to grant portal access.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Onco Patient Portal Access</label>
+</PermissionSet>

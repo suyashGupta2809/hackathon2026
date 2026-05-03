@@ -1,0 +1,15 @@
+{
+  "required" : [ "departmentName" ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "departmentName" : {
+      "title" : "departmentName",
+      "description" : "this variable is used to get department name to get the doctors",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType",
+  "lightning:textIndexed" : true
+}

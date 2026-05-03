@@ -1,0 +1,128 @@
+<template>
+    <div class="find-doctor-section">
+        <!-- Header -->
+        <div class="section-header">
+            <div class="section-title-group">
+                <div class="section-icon">
+                    <lightning-icon icon-name="standard:contact" size="small" variant="inverse"></lightning-icon>
+                </div>
+                <div>
+                    <h2 class="section-title">Find a Doctor</h2>
+                    <p class="section-subtitle">Search by doctor, department, or hospital</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search Box -->
+        <div class="search-container">
+            <div class="search-input-wrapper">
+                <div class="search-icon">
+                    <lightning-icon icon-name="utility:search" size="x-small"></lightning-icon>
+                </div>
+                <input
+                    type="text"
+                    class="search-input"
+                    placeholder="Search doctors, departments, or hospitals..."
+                    value={searchTerm}
+                    oninput={handleSearch}
+                />
+                <template if:true={isLoading}>
+                    <div class="search-spinner">
+                        <div class="spinner-ring"></div>
+                    </div>
+                </template>
+                <template if:true={searchTerm}>
+                    <button class="clear-btn" onclick={clearSearch} title="Clear search">
+                        <lightning-icon icon-name="utility:close" size="x-small"></lightning-icon>
+                    </button>
+                </template>
+            </div>
+            <div class="search-hint">
+                <lightning-icon icon-name="utility:info" size="xx-small"></lightning-icon>
+                <span>Showing top 5 doctors by rating</span>
+            </div>
+        </div>
+
+        <!-- Results Area -->
+        <div class="results-area">
+
+            <!-- Empty / Initial State -->
+            <template if:true={showEmptyState}>
+                <div class="empty-state">
+                    <div class="empty-illustration">
+                        <lightning-icon icon-name="standard:contact" size="large" variant="bare"></lightning-icon>
+                    </div>
+                    <h3 class="empty-title">Discover Your Care Team</h3>
+                    <p class="empty-desc">Start typing to find doctors, departments, or hospitals in our network</p>
+                </div>
+            </template>
+
+            <!-- No Results -->
+            <template if:true={showNoResults}>
+                <div class="empty-state">
+                    <div class="empty-illustration no-results">
+                        <lightning-icon icon-name="utility:search" size="large" variant="bare"></lightning-icon>
+                    </div>
+                    <h3 class="empty-title">No Doctors Found</h3>
+                    <p class="empty-desc">Try a different name, department, or hospital</p>
+                </div>
+            </template>
+
+            <!-- Doctor Cards -->
+            <template if:true={showResults}>
+                <div class="results-count">
+                    <span>{doctors.length} result{pluralSuffix} found</span>
+                    <span class="results-sort">Sorted by highest rating</span>
+                </div>
+                <div class="doctors-grid">
+                    <template for:each={doctors} for:item="doc">
+                        <div key={doc.Id} class="doctor-card">
+                            <!-- Avatar -->
+                            <div class="doctor-avatar">
+                                <span class="avatar-initials">{doc.initials}</span>
+                                <div class="avatar-badge">
+                                    <lightning-icon icon-name="utility:check" size="xx-small" variant="inverse"></lightning-icon>
+                                </div>
+                            </div>
+
+                            <!-- Info -->
+                            <div class="doctor-info">
+                                <h3 class="doctor-name">{doc.doctorName}</h3>
+                                <div class="doctor-dept">
+                                    <lightning-icon icon-name="utility:salesforce1" size="xx-small"></lightning-icon>
+                                    <span>{doc.deptName}</span>
+                                </div>
+                                <div class="doctor-hospital">
+                                    <lightning-icon icon-name="utility:location" size="xx-small"></lightning-icon>
+                                    <span>{doc.hospitalName}</span>
+                                </div>
+                            </div>
+
+                            <!-- Rating -->
+                            <div class="doctor-rating-block">
+                                <div class="rating-circle">
+                                    <span class="rating-value">{doc.ratingDisplay}</span>
+                                </div>
+                                <span class="rating-label">RATING</span>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </template>
+            
+
+        </div>
+    </div>
+    <c-oncoagentforcewidget
+                    account-id={patientAccountId}
+                    agentforce-enabled={agentforceEnabled}
+                    embedded-service-site-url={agentforceSiteUrl}
+                    embedded-service-url={agentforceScrt2Url}
+                    embedded-service-name={agentforceDeploymentName}
+                    org-id={agentforceOrgId}
+                    account-field-name={agentforceAccountFieldName}
+                    agent-api-name={agentforceAgentApiName}
+                    agent-action-version={agentforceAgentActionVersion}
+                >
+                </c-oncoagentforcewidget>
+</template>

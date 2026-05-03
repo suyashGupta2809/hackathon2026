@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>66.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Onco Home Page Shell</masterLabel>
+    <description>Patient portal shell for Experience Cloud pages.</description>
+    <targets>
+        <target>lightningCommunity__Page</target>
+        <target>lightningCommunity__Default</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightningCommunity__Default">
+            <property
+                name="patientRecordId"
+                type="String"
+                label="Patient Record Id"
+                description="Optional. Leave blank to use the logged-in patient. For preview only, you can supply a Patient Account Id or Contact Id."
+            />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

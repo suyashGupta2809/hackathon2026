@@ -1,0 +1,168 @@
+<template>
+    <section class="directory-shell" aria-label="Locate Doctor">
+        <div class="directory-hero">
+            <div>
+                <p class="directory-kicker">Locate Doctor</p>
+                <h2 class="directory-title">Choose the right doctor for the next visit</h2>
+                <p class="directory-copy">
+                    Filter by specialty, rating, and hospital, then either book directly with the
+                    care concierge or open the manual appointment flow with the doctor already selected.
+                </p>
+            </div>
+
+            <div class="directory-summary">
+                <div class="summary-value">{filteredDoctors.length}</div>
+                <div class="summary-label">Visible doctors</div>
+                <div class="summary-caption">{resultSummary}</div>
+            </div>
+        </div>
+
+        <div class="filters-card">
+            <div class="filters-head">
+                <div>
+                    <p class="filters-kicker">Search options</p>
+                    <h3 class="filters-title">Filter the doctor list</h3>
+                </div>
+                <template if:true={hasActiveFilters}>
+                    <button class="clear-btn" type="button" onclick={clearFilters}>
+                        Clear filters
+                    </button>
+                </template>
+            </div>
+
+            <div class="filters-grid">
+                <div class="filter-field">
+                    <label class="filter-label" for="specialtyFilter">Specialty</label>
+                    <lightning-combobox
+                        id="specialtyFilter"
+                        data-field="specialty"
+                        value={filters.specialty}
+                        options={specialtyOptions}
+                        placeholder="All specialties"
+                        onchange={handleFilterChange}
+                    >
+                    </lightning-combobox>
+                </div>
+
+                <div class="filter-field">
+                    <label class="filter-label" for="ratingFilter">Ratings</label>
+                    <lightning-combobox
+                        id="ratingFilter"
+                        data-field="rating"
+                        value={filters.rating}
+                        options={ratingOptions}
+                        placeholder="All ratings"
+                        onchange={handleFilterChange}
+                    >
+                    </lightning-combobox>
+                </div>
+
+                <div class="filter-field">
+                    <label class="filter-label" for="hospitalFilter">Hospital</label>
+                    <lightning-combobox
+                        id="hospitalFilter"
+                        data-field="hospitalAccountId"
+                        value={filters.hospitalAccountId}
+                        options={hospitalOptions}
+                        placeholder="All hospitals"
+                        onchange={handleFilterChange}
+                    >
+                    </lightning-combobox>
+                </div>
+            </div>
+        </div>
+
+        <template if:true={isLoading}>
+            <div class="state-card">
+                <lightning-spinner size="small" alternative-text="Loading doctors"></lightning-spinner>
+                <p>Loading the doctor directory...</p>
+            </div>
+        </template>
+
+        <template if:true={errorMessage}>
+            <div class="state-card state-error" role="alert">
+                {errorMessage}
+            </div>
+        </template>
+
+        <template if:true={hasDoctors}>
+            <div class="doctor-list" role="list" aria-label="Doctor directory results">
+                <template for:each={filteredDoctors} for:item="doctor">
+                    <article key={doctor.contactId} class="doctor-card" role="listitem">
+                        <div class="doctor-main">
+                            <div class="doctor-avatar" aria-hidden="true">{doctor.initials}</div>
+
+                            <div class="doctor-copy">
+                                <div class="doctor-row">
+                                    <div>
+                                        <h3 class="doctor-name">{doctor.displayName}</h3>
+                                        <p class="doctor-hospital">{doctor.hospitalName}</p>
+                                    </div>
+                                    <div class="rating-chip">
+                                        <span class="rating-value">{doctor.ratingBadge}</span>
+                                        <span class="rating-stars">{doctor.ratingStars}</span>
+                                    </div>
+                                </div>
+
+                                <div class="doctor-specialties">
+                                    <template for:each={doctor.specialties} for:item="specialty">
+                                        <span key={specialty} class="specialty-chip">{specialty}</span>
+                                    </template>
+                                </div>
+
+                                <dl class="doctor-meta">
+                                    <div class="meta-item">
+                                        <dt>Doctor Name</dt>
+                                        <dd>{doctor.displayName}</dd>
+                                    </div>
+                                    <div class="meta-item">
+                                        <dt>Hospital Name</dt>
+                                        <dd>{doctor.hospitalName}</dd>
+                                    </div>
+                                    <div class="meta-item">
+                                        <dt>Ratings</dt>
+                                        <dd>{doctor.ratingBadge}</dd>
+                                    </div>
+                                    <div class="meta-item">
+                                        <dt>Speciality</dt>
+                                        <dd>{doctor.specialtiesLabel}</dd>
+                                    </div>
+                                </dl>
+                            </div>
+                        </div>
+
+                        <div class="doctor-actions">
+                            <button
+                                class="action-btn action-agent"
+                                type="button"
+                                data-id={doctor.contactId}
+                                onclick={handleAgentBook}
+                            >
+                                Book by Agent
+                            </button>
+                            <button
+                                class="action-btn action-manual"
+                                type="button"
+                                data-id={doctor.contactId}
+                                onclick={handleManualBook}
+                            >
+                                Book Manually
+                            </button>
+                        </div>
+                    </article>
+                </template>
+            </div>
+        </template>
+
+        <template if:false={isLoading}>
+            <template if:false={errorMessage}>
+                <template if:false={hasDoctors}>
+                    <div class="state-card state-empty">
+                        <p class="state-title">No doctors matched the selected filters.</p>
+                        <p class="state-copy">Try another specialty, hospital, or rating range.</p>
+                    </div>
+                </template>
+            </template>
+        </template>
+    </section>
+</template>

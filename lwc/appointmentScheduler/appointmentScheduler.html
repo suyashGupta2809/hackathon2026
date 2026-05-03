@@ -1,0 +1,42 @@
+<template>
+    <lightning-card title="Select Appointment Date & Time" icon-name="standard:calendar">
+        <div class="slds-p-around_medium" style="min-height: 400px;">
+            
+            <!-- Date Picker -->
+            <lightning-input 
+                type="date"
+                label="Select Date"
+                value={selectedDate}
+                min={minDate}
+                onchange={handleDateChange}>
+            </lightning-input>
+
+            <!-- Slots -->
+            <template if:true={slotsAvailable}>
+                <div class="slds-m-top_medium">
+                    <h3 class="slds-text-heading_small">Available Slots</h3>
+                    <div class="slot-container" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px;">
+                        <template for:each={availableSlots} for:item="slot">
+                            <div 
+                                key={slot.time}
+                                data-slot={slot.time}
+                                data-available={slot.available}
+                                class={slot.className}
+                                onclick={handleSlotClick}
+                                style="padding: 10px; border: 1px solid #ddd; border-radius: 4px; cursor: pointer; min-width: 150px; text-align: center;">
+                                {slot.time}
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </template>
+
+            <template if:true={errorMessage}>
+                <div class="slds-text-color_error slds-m-top_medium">
+                    {errorMessage}
+                </div>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>
